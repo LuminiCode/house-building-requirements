@@ -1,0 +1,9 @@
+# Eigene Einstellungen und Daten niemals veröffentlichen
+/config.php
+/data/*.sqlite*
+/backups/*
+!/backups/.htaccess
+*.log
+.DS_Store
+.idea/
+.vscode/
