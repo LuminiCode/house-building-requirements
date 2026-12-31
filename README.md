@@ -1,14 +1,23 @@
 # Anforderungsliste Hausbau
 
-Eine einfache Webanwendung, mit der ihr alle Wünsche und Anforderungen an euer Haus an einem Ort sammelt, besprecht und nach Gewerken an Architekt und Handwerker weitergebt. Sie läuft lokal auf einem Raspberry Pi, ohne Cloud und ohne Abo.
+Eine einfache Webanwendung, mit der du alle Wünsche und Anforderungen an dein Haus an einem Ort sammelst, priorisierst und nach Gewerken an Architekt und Handwerker weitergibst. Sie läuft lokal auf einem Raspberry Pi, ohne Cloud und ohne Abo.
+
+**English summary:** Self-hosted requirements list for anyone building a house, alone or as a couple. PHP 8 and SQLite, no framework, no build step, runs on a Raspberry Pi with Apache. The user interface is in German.
 
 ![Übersicht mit Kennzahlen und Filtern](docs/uebersicht.png)
 
-**English summary:** Self-hosted requirements list for people building a house. PHP 8 and SQLite, no framework, no build step, runs on a Raspberry Pi with Apache. The user interface is in German.
+## Für wen ist das?
+
+Für alle, die ein Haus bauen möchten:
+
+- **Du baust allein:** Du entscheidest klar, was Muss, Soll oder Kann ist, und vergisst nichts.
+- **Ihr plant zu zweit:** Jeder bewertet zuerst für sich, dann findet ihr einen gemeinsamen Nenner, bevor gebaut wird.
+
+Für die Installation helfen Grundkenntnisse in Linux. Bedienen lässt sich die Liste danach einfach im Browser.
 
 ## Wozu eine Anforderungsliste?
 
-- **Gemeinsames Verständnis:** Was ist euch beiden wichtig, und was ist ein Muss, ein Soll oder ein Kann?
+- **Eindeutige Wünsche:** Architekt und Handwerker verstehen dasselbe wie du.
 - **Liste pro Gewerk:** Elektriker, Sanitär oder Küchenstudio bekommen genau die Punkte, die sie betreffen.
 - **Nichts geht verloren:** Offene Punkte, Anmerkungen und Änderungen stehen an einem Ort statt in Chats und auf Zetteln.
 
@@ -65,7 +74,7 @@ git pull
 sudo sh install.sh
 ```
 
-Datenbank, Sicherungen und `config.php` bleiben erhalten. Eigene Änderungen am Programmcode in `/var/www/anforderungen` werden überschrieben, ändert deshalb besser die Dateien im geklonten Ordner.
+Datenbank, Sicherungen und `config.php` bleiben erhalten. Eigene Änderungen am Programmcode in `/var/www/anforderungen` werden überschrieben, ändere deshalb besser die Dateien im geklonten Ordner.
 
 ## Sicherung
 
