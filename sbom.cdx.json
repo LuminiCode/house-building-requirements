@@ -1,0 +1,877 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:0b817210-a36d-4864-a8d1-97a4559ca3c5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-31T14:17:00Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "anforderungsliste-hausbau@1.2.0",
+      "name": "anforderungsliste-hausbau",
+      "version": "1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/LuminiCode/house-building-requirements"
+        }
+      ],
+      "properties": [
+        {
+          "name": "git:commit",
+          "value": "bd232b2511ec71ffc56a84c5c2bcb6000295eaa3"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "name": ".gitattributes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "23302dd90b8bb74b44d365fafef8df20f809b61cb347023951ecf60a88a29651"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": ".github/ISSUE_TEMPLATE/fehler.md",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6b19ad8a21de39673bf7757cf98e0fe79f0d2c90a5f53ec3a43e1ea865a4dc88"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": ".github/ISSUE_TEMPLATE/idee.md",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "378095ba68a818e4e518a0ca5677e4425aa729e8dbca1a6e8185e4ebf239555d"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": ".github/workflows/test.yml",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d5636adb6d5e3c2a58cb78a236c5539253bb67e5d6fbe8c4d4d47f65768aa4ab"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": ".gitignore",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0c308392895e1325696db1a2cf98bb48d21b3fca49b851f2b05e1d85e8c52978"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "CHANGELOG.md",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "964b99eeb4ef27b77eba91df0742dcd438c87d55310ebf61d4c2567a8b2917c3"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "CONTRIBUTING.md",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "aa65ea8c1bc5b5794906c5fe3d029c74239d6746358ecb0ac73065cbe155a1fe"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "LICENSE",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "f40a758c69fd137beed7928049bb4f2a168a41ad17651e7dd5cb61ea4b125497"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "README.md",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "90575053fc89eb5d1c895bae99f9d68c11a310ec12c8df2e87b7209525c2524a"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "SECURITY.md",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a144946df177d20b4a17583c84b8c0b15174628636cb3be4f86eec4d826772d3"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "backups/.htaccess",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "config.beispiel.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e00c86904441342f58647454030278b91032cf235c65c64dcd5a7f3d4eb5e506"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "data/.htaccess",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "data/seed_basis.sql",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1efa964b26e759ff619e64118312054751dc4b1e459a2448e15b18a87cac24a0"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "data/seed_beispiele.sql",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "aae4b6492587733c63212b780f34fd3943135a79067ece72121ae590813d11b6"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "docs/detail.png",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "dbad9464f56ff2c7a1c9148fecb52d773abbc728fc90e07833ad86ddc3a36368"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "docs/einstellungen.png",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "103c3db0d8852d358a3d0f11af4968bac6df32de174faa4132d4e8aff5472fd0"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "docs/uebersicht.png",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d04a02965823efade016997d1d6853ab8c29b204509828a5afd20bed1720cab6"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "install.sh",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9f338c7da711433e9afa658f6d1c268a5cf6a7eee8e38f4c3e36febb9e595ccc"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/aehnlich.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "ee9b622895e7adbad559e847fba20b355d7fd68fd77b3e0d0a9cfe7cd5f674f0"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/assets/app.js",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "61577eb9e30439a1b3285b6bb0edaaec4b177fe822b2ab3b77ea20b6c63a1206"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/assets/style.css",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "33ebe4af5c38e663e5a9459632a08a9954a54921cf45d86a3189bd641f7a1af5"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/bearbeiten.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a32aa1f9b573c730aa07e049dad370aef1289d932322d7da27548de920c57c24"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/bearbeiter.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "fbe3d2b5a604238ac3eb4904a9176815169a9afaef63067db7c9682b4c129967"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/download.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4de4fa35e786e6596ac229dc6b04df9469aa4418963dde85723d9d907bf6068c"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/einstellungen.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1c7bf62a051437e056c3674b1ba1a0f9c1b378879f1c5c2c5925092f82e9e134"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/export.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "74ffcb952ca8e2645eefa915cb98e73e456bd6c7ee177168ab94f1b28a6a9a2f"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/index.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8e6b4b5dcc9e70b94fd257b8b3236aa233917ea12fd74b55dd1eb7835d417d86"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/login.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "ec18b97e8473789ed6eec77a12ed481fb093cdd1165ff156a2275f110c62a784"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/logout.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "18a104dbd35ddb38b2ebe7f338fa790d6daa56ffc445fa465eecf43e26dfe113"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/sicherung.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b1b511379cda61c94c0c0bce8bea58c917b2ec2e36193944672974373d863c3f"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/stammdaten.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d4bba0af53d10f00da623a5e92b43752a66974aff7b942ed91d32c0a58aa6e10"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/verlauf.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "53864524db6e2658353b02a097fc9d56018f4a1c2d76e499e72632348acc02a9"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "scripts/.htaccess",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "scripts/backup.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "49d7fe23bac6e5efeb5d625821acb601e5935a1e90294bc7d9395486eb2c0710"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "scripts/backup.sh",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "47d000f765230a46bef8f36143d9fcde77ce7ac12148eff057ebb3bbf612c37f"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "scripts/passwort.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "63b4959728beb00004f063cd1a7bab6c891901ce0204a58c15d4988194ede5c5"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/.htaccess",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "fa28d421a28ed9b6f4b997d5119c2b8adbacff6e2dd119a179b71230f9664934"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/aehnlichkeit.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d691d60abeed6956bae02e59afc2402b81fb670b47a5c261669e9eb8706b8308"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/backup.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "56b418123e69b81b95b52d6dfd75dcc790315a3756657c5ee891cd03e5627243"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/bootstrap.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "f93e7cea1d1f807b989f68eae5d0002f426a9bc6b178e07b9ae99661e15baa9e"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/db.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3e21078fb408fa2cb98f18defdb0c19787ea2e9c3763c60505fe9f8a3d217e15"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/layout.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "36e69c817db371455f9a7b88dfa3bc3f67df554defab879a8d45137e1dddbd05"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/repo.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "16ba3f79ccb60ed16c7b0b18a0785ac4f135471f9fdc4b2a2f76740e700cbf46"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "tests/test.sh",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0da782f81746feeaaaf793beb3f66eac6756683ae48f129ace6f63ff6a73a1ac"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/debian/apache2@2.4.71-1~deb13u1?distro=trixie",
+      "name": "apache2",
+      "version": "2.4.71-1~deb13u1",
+      "description": "Webserver",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/apache2@2.4.71-1~deb13u1?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "apache2"
+        },
+        {
+          "name": "debian12:version",
+          "value": "2.4.68-1~deb12u1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/libapache2-mod-php8.4@8.4.27-1~deb13u1?distro=trixie",
+      "name": "libapache2-mod-php8.4",
+      "version": "8.4.27-1~deb13u1",
+      "description": "PHP-Laufzeit im Webserver, enthält PDO, Session, JSON",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "PHP-3.01"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libapache2-mod-php8.4@8.4.27-1~deb13u1?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "libapache2-mod-php8.2"
+        },
+        {
+          "name": "debian12:version",
+          "value": "8.2.32-1~deb12u1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/php8.4-sqlite3@8.4.27-1~deb13u1?distro=trixie",
+      "name": "php8.4-sqlite3",
+      "version": "8.4.27-1~deb13u1",
+      "description": "Datenbankzugriff (pdo_sqlite)",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "PHP-3.01"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/php8.4-sqlite3@8.4.27-1~deb13u1?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "php8.2-sqlite3"
+        },
+        {
+          "name": "debian12:version",
+          "value": "8.2.32-1~deb12u1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/php8.4-zip@8.4.27-1~deb13u1?distro=trixie",
+      "name": "php8.4-zip",
+      "version": "8.4.27-1~deb13u1",
+      "description": "Komplettsicherung als ZIP",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "PHP-3.01"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/php8.4-zip@8.4.27-1~deb13u1?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "php8.2-zip"
+        },
+        {
+          "name": "debian12:version",
+          "value": "8.2.32-1~deb12u1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/php8.4-mbstring@8.4.27-1~deb13u1?distro=trixie",
+      "name": "php8.4-mbstring",
+      "version": "8.4.27-1~deb13u1",
+      "description": "Umlaute, Dublettenprüfung",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "PHP-3.01"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/php8.4-mbstring@8.4.27-1~deb13u1?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "php8.2-mbstring"
+        },
+        {
+          "name": "debian12:version",
+          "value": "8.2.32-1~deb12u1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/sqlite3@3.46.1-7%2Bdeb13u2?distro=trixie",
+      "name": "sqlite3",
+      "version": "3.46.1-7+deb13u2",
+      "description": "Datenbank, Kommandozeile und Bibliothek",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "name": "Public Domain"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/sqlite3@3.46.1-7%2Bdeb13u2?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "sqlite3"
+        },
+        {
+          "name": "debian12:version",
+          "value": "3.40.1-2+deb12u2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/libzip@1.11.3-2?arch=source&distro=trixie",
+      "name": "libzip",
+      "version": "1.11.3-2",
+      "description": "indirekt, über php-zip",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libzip@1.11.3-2?arch=source&distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "libzip"
+        },
+        {
+          "name": "debian12:version",
+          "value": "1.7.3-1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/libonig@6.9.9-1?arch=source&distro=trixie",
+      "name": "libonig",
+      "version": "6.9.9-1",
+      "description": "indirekt, über php-mbstring",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/libonig@6.9.9-1?arch=source&distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "libonig"
+        },
+        {
+          "name": "debian12:version",
+          "value": "6.9.8-1"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/debian/sudo@1.9.16p2-3%2Bdeb13u5?distro=trixie",
+      "name": "sudo",
+      "version": "1.9.16p2-3+deb13u5",
+      "description": "Installation, Backup-Skript",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/sudo@1.9.16p2-3%2Bdeb13u5?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "sudo"
+        },
+        {
+          "name": "debian12:version",
+          "value": "1.9.13p3-1+deb12u4"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/debian/rsync@3.5.0%2Bds1-0%2Bdeb13u2?distro=trixie",
+      "name": "rsync",
+      "version": "3.5.0+ds1-0+deb13u2",
+      "description": "Dateien bei der Installation kopieren",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/rsync@3.5.0%2Bds1-0%2Bdeb13u2?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "rsync"
+        },
+        {
+          "name": "debian12:version",
+          "value": "3.2.7-1+deb12u6"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/debian/iproute2@6.15.0-1?distro=trixie",
+      "name": "iproute2",
+      "version": "6.15.0-1",
+      "description": "Portprüfung bei der Installation (ss)",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/iproute2@6.15.0-1?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "iproute2"
+        },
+        {
+          "name": "debian12:version",
+          "value": "6.1.0-3"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:deb/debian/git@1%3A2.47.3-0%2Bdeb13u1?distro=trixie",
+      "name": "git",
+      "version": "1:2.47.3-0+deb13u1",
+      "description": "Repository klonen und aktualisieren",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/debian/git@1%3A2.47.3-0%2Bdeb13u1?distro=trixie",
+      "properties": [
+        {
+          "name": "debian12:package",
+          "value": "git"
+        },
+        {
+          "name": "debian12:version",
+          "value": "1:2.39.5-0+deb12u3"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:github/actions/checkout@v4",
+      "group": "actions",
+      "name": "checkout",
+      "version": "v4",
+      "description": "Nur für den automatischen Test auf GitHub",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:github/actions/checkout@v4"
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:github/shivammathur/setup-php@v2",
+      "group": "shivammathur",
+      "name": "setup-php",
+      "version": "v2",
+      "description": "Nur für den automatischen Test auf GitHub",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:github/shivammathur/setup-php@v2"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "anforderungsliste-hausbau@1.2.0",
+      "dependsOn": [
+        "pkg:deb/debian/apache2@2.4.71-1~deb13u1?distro=trixie",
+        "pkg:deb/debian/libapache2-mod-php8.4@8.4.27-1~deb13u1?distro=trixie",
+        "pkg:deb/debian/php8.4-sqlite3@8.4.27-1~deb13u1?distro=trixie",
+        "pkg:deb/debian/php8.4-zip@8.4.27-1~deb13u1?distro=trixie",
+        "pkg:deb/debian/php8.4-mbstring@8.4.27-1~deb13u1?distro=trixie",
+        "pkg:deb/debian/sqlite3@3.46.1-7%2Bdeb13u2?distro=trixie",
+        "pkg:deb/debian/sudo@1.9.16p2-3%2Bdeb13u5?distro=trixie",
+        "pkg:deb/debian/rsync@3.5.0%2Bds1-0%2Bdeb13u2?distro=trixie",
+        "pkg:deb/debian/iproute2@6.15.0-1?distro=trixie",
+        "pkg:deb/debian/git@1%3A2.47.3-0%2Bdeb13u1?distro=trixie",
+        "pkg:github/actions/checkout@v4",
+        "pkg:github/shivammathur/setup-php@v2"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/php8.4-zip@8.4.27-1~deb13u1?distro=trixie",
+      "dependsOn": [
+        "pkg:deb/debian/libzip@1.11.3-2?arch=source&distro=trixie"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/php8.4-mbstring@8.4.27-1~deb13u1?distro=trixie",
+      "dependsOn": [
+        "pkg:deb/debian/libonig@6.9.9-1?arch=source&distro=trixie"
+      ]
+    },
+    {
+      "ref": "pkg:deb/debian/php8.4-sqlite3@8.4.27-1~deb13u1?distro=trixie",
+      "dependsOn": [
+        "pkg:deb/debian/sqlite3@3.46.1-7%2Bdeb13u2?distro=trixie"
+      ]
+    }
+  ]
+}
