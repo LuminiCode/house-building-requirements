@@ -1,16 +1,17 @@
 <?php
-/* Gemeinsamer Seitenrahmen (Kopf mit Navigation, Fuß) */
+/* Page frame: header with navigation, footer */
 declare(strict_types=1);
 
+/* Top of every page. $aktiv: key of the highlighted menu entry. Add new pages to $nav. */
 function kopf(string $titel, string $aktiv = ''): void
 {
     $nav = [
         'liste'      => ['index.php', 'Liste'],
-        'neu'        => ['bearbeiten.php', '+ Neue Anforderung'],
-        'verlauf'    => ['verlauf.php', 'Verlauf'],
-        'stammdaten' => ['stammdaten.php', 'Stammdaten'],
-        'sicherung'  => ['sicherung.php', 'Sicherung'],
-        'einstellungen' => ['einstellungen.php', 'Einstellungen'],
+        'neu'        => ['edit.php', '+ Neue Anforderung'],
+        'verlauf'    => ['history.php', 'Verlauf'],
+        'stammdaten' => ['master_data.php', 'Stammdaten'],
+        'sicherung'  => ['backup.php', 'Sicherung'],
+        'einstellungen' => ['settings.php', 'Einstellungen'],
     ];
     $benutzer = aktueller_benutzer();
     ?>
@@ -34,7 +35,7 @@ function kopf(string $titel, string $aktiv = ''): void
     <?php if (login_aktiv()): ?>
       <?= h($benutzer) ?> · <a href="logout.php">Abmelden</a>
     <?php else: ?>
-      <form method="post" action="bearbeiter.php" class="bearbeiter">
+      <form method="post" action="set_editor.php" class="bearbeiter">
         <?= csrf_feld() ?>
         <label for="bearbeiter">Bearbeiter</label>
         <select id="bearbeiter" name="bearbeiter" onchange="this.form.submit()">
@@ -53,6 +54,7 @@ function kopf(string $titel, string $aktiv = ''): void
 <?php endforeach;
 }
 
+/* Bottom of every page */
 function fuss(): void
 {
     ?>
@@ -62,21 +64,4 @@ function fuss(): void
 </body>
 </html>
 <?php
-}
-
-/* Kleine Helfer für Formularfelder */
-function auswahl(string $name, array $optionen, $gewaehlt, string $leer = '', string $extra = ''): string
-{
-    $html = '<select name="' . h($name) . '" id="' . h($name) . '" ' . $extra . '>';
-    if ($leer !== '') $html .= '<option value="">' . h($leer) . '</option>';
-    foreach ($optionen as $wert => $text) {
-        $sel = ((string)$wert === (string)$gewaehlt) ? ' selected' : '';
-        $html .= '<option value="' . h((string)$wert) . '"' . $sel . '>' . h((string)$text) . '</option>';
-    }
-    return $html . '</select>';
-}
-
-function datum(?string $s): string
-{
-    return $s ? date('d.m.Y H:i', strtotime($s)) : '';
 }

@@ -1,5 +1,5 @@
 <?php
-/* Merkt sich den gewählten Bearbeiter (für den Änderungsverlauf) */
+/* Remembers the selected editor for one year (for the change history) */
 require __DIR__ . '/../src/bootstrap.php';
 csrf_pruefen();
 $name = (string)($_POST['bearbeiter'] ?? '');

@@ -1,6 +1,7 @@
 <?php
-/* Liefert ähnliche Anforderungen als JSON (Live-Hinweis beim Tippen) */
+/* Similar requirements as JSON (hint while typing, called by assets/app.js) */
 require __DIR__ . '/../src/bootstrap.php';
+
 header('Content-Type: application/json; charset=utf-8');
 $text = (string)($_GET['text'] ?? '');
 $id = isset($_GET['id']) ? (int)$_GET['id'] : null;

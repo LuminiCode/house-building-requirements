@@ -1,4 +1,4 @@
--- Grunddaten: Prioritäten, Status, Abschnitte und Adressaten
+-- Basic data: priorities, status values, sections and recipients
 BEGIN;
 INSERT INTO prioritaet(name,bedeutung,sortierung) VALUES
  ('muss','zwingend erforderlich',1),('soll','sehr wichtig, sollte nach Möglichkeit umgesetzt werden',2),('kann','nice-to-have, optional',3);

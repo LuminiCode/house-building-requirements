@@ -1,6 +1,6 @@
 # Stückliste (Software Bill of Materials)
 
-Anforderungsliste Hausbau 1.2.0, Stand 31.12.2026, Commit `bd232b2`. Maschinenlesbare Fassung: `sbom.cdx.json` (CycloneDX 1.6).
+Anforderungsliste Hausbau 1.3.0, Stand 01.01.2027. Maschinenlesbare Fassung: `sbom.cdx.json` (CycloneDX 1.6).
 
 **Kurzfassung:** Das Repository enthält nur eigenen Code. Es liefert keine fremden Bibliotheken, Schriften, Icons oder CDN-Skripte mit. Alles Weitere kommt aus den Paketquellen des Betriebssystems.
 
@@ -15,7 +15,7 @@ Anforderungsliste Hausbau 1.2.0, Stand 31.12.2026, Commit `bd232b2`. Maschinenle
 | `tests/`, `.github/` | Schnelltest, GitHub-Workflow, Issue-Vorlagen |
 | `docs/` | drei Bildschirmfotos |
 
-Insgesamt 45 Dateien, davon 21 PHP-Dateien.
+Ohne diese Stückliste 61 Dateien, davon 37 PHP-Dateien.
 
 ## Zur Laufzeit nötig
 

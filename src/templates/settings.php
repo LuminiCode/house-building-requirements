@@ -1,26 +1,4 @@
-<?php
-/* Einstellungen: Prüfintervall und "Alle auf fällig setzen" */
-require __DIR__ . '/../src/bootstrap.php';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_pruefen();
-    if (isset($_POST['beispiele_loeschen'])) {
-        meldung(beispiele_loeschen() . ' Beispiel-Anforderungen gelöscht. Vorher wurde eine Sicherung angelegt.');
-    } elseif (isset($_POST['alle_faellig'])) {
-        alle_faellig_setzen();
-        meldung('Alle Anforderungen sind jetzt „Prüfung fällig“. Datum und Bearbeiter der letzten Prüfung bleiben erhalten.');
-    } elseif (isset(PRUEF_INTERVALLE[$_POST['intervall'] ?? ''])) {
-        einstellung_setzen('pruef_intervall', $_POST['intervall']);
-        meldung('Prüfintervall gespeichert: Eine Prüfung ist nach ' . PRUEF_INTERVALLE[$_POST['intervall']][0] . ' wieder fällig.');
-    }
-    weiterleiten('einstellungen.php');
-}
-
-$intervall = pruef_intervall();
-$stichtag = einstellung('pruef_stichtag');
-$stat = statistik();
-kopf('Einstellungen', 'einstellungen');
-?>
+<?php /* Settings. Variables come from public/settings.php */ ?>
 <h1>Einstellungen</h1>
 
 <div class="karten">
@@ -51,14 +29,13 @@ kopf('Einstellungen', 'einstellungen');
     <button type="submit" name="alle_faellig" class="warn">Alle jetzt auf fällig setzen</button>
   </form>
 
-  <?php if ($anzahl = beispiele_anzahl()): ?>
+  <?php if ($anzahlBeispiele): ?>
   <form method="post" class="karte" onsubmit="return confirm('Alle unveränderten Beispiel-Anforderungen löschen?')">
     <?= csrf_feld() ?>
     <h2>Beispieldaten entfernen</h2>
-    <p>Löscht die <?= $anzahl ?> mitgelieferten Beispiele, damit du mit einer leeren Liste starten kannst.
+    <p>Löscht die <?= $anzahlBeispiele ?> mitgelieferten Beispiele, damit du mit einer leeren Liste starten kannst.
        Beispiele, die du bearbeitet oder geprüft hast, bleiben erhalten. Vorher wird automatisch gesichert.</p>
     <button type="submit" name="beispiele_loeschen" class="warn">Beispiele löschen</button>
   </form>
   <?php endif; ?>
 </div>
-<?php fuss();

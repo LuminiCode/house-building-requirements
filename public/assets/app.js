@@ -1,6 +1,6 @@
-// Kleine Komfortfunktionen – die Anwendung funktioniert auch ohne JavaScript.
+// Small conveniences. The application also works without JavaScript.
 (function () {
-  // Ganze Tabellenzeile klickbar
+  // Make whole table rows clickable
   document.querySelectorAll('tr[data-href]').forEach(function (tr) {
     tr.addEventListener('click', function (e) {
       if (e.target.closest('a, button, input, select')) return;
@@ -9,9 +9,9 @@
   });
 
   var maske = document.getElementById('maske');
-  if (!maske) return;
+  if (!maske) return;  // everything below is only for the edit form
 
-  // Ungespeicherte Änderungen erkennen und vor dem Verlassen warnen
+  // Warn before leaving with unsaved changes
   var geaendert = false;
   maske.addEventListener('input', function () { geaendert = true; });
   maske.addEventListener('change', function () { geaendert = true; });
@@ -27,7 +27,7 @@
     });
   });
 
-  // Pfeiltasten links/rechts blättern (nicht während der Eingabe in Feldern)
+  // Arrow keys left/right: previous/next (not while typing in a field)
   document.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.target.closest('input, textarea, select, [contenteditable]')) return;
@@ -36,7 +36,7 @@
     if (ziel && !ziel.classList.contains('aus')) { e.preventDefault(); ziel.click(); }
   });
 
-  // Adressat anhand des Abschnitts vorschlagen (nur wenn noch keiner gewählt ist)
+  // Suggest a recipient for the selected section (only if none is selected yet)
   var abschnitt = document.getElementById('abschnitt_id');
   var istNeu = maske.dataset.id === '0';
   var kennungBox = document.getElementById('kennung_neu_box');
@@ -51,7 +51,7 @@
     if (kennungBox) kennungBox.hidden = abschnitt.value === abschnitt.dataset.alt && kennungBox.dataset.passt === '1';
   });
 
-  // Ähnliche Anforderungen beim Tippen anzeigen
+  // Show similar requirements while typing (0.4 s after the last key)
   var text = document.getElementById('text');
   var box = document.getElementById('aehnliche');
   var timer;
@@ -59,12 +59,12 @@
   text.addEventListener('input', function () {
     clearTimeout(timer);
     timer = setTimeout(function () {
-      fetch('aehnlich.php?id=' + maske.dataset.id + '&text=' + encodeURIComponent(text.value))
+      fetch('similar.php?id=' + maske.dataset.id + '&text=' + encodeURIComponent(text.value))
         .then(function (r) { return r.json(); })
         .then(function (liste) {
           if (!liste.length) { box.hidden = true; return; }
           box.innerHTML = '<b>Ähnliche Anforderungen:</b><ul>' + liste.map(function (t) {
-            return '<li><a href="bearbeiten.php?id=' + t.id + '" target="_blank">' + esc(t.kennung) + '</a> (' +
+            return '<li><a href="edit.php?id=' + t.id + '" target="_blank">' + esc(t.kennung) + '</a> (' +
               Math.round(t.wert * 100) + ' %): ' + esc(t.text) + '</li>';
           }).join('') + '</ul>';
           box.hidden = false;

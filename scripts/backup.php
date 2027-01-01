@@ -1,9 +1,9 @@
 <?php
 /*
- * Sicherung über die Kommandozeile (z. B. per Cronjob)
- *   php scripts/backup.php            -> Datenbank-Sicherung
- *   php scripts/backup.php komplett   -> Programm + Datenbank als ZIP
- *   php scripts/backup.php db /mnt/nas/sicherung   -> zusätzlich dorthin kopieren
+ * Backup on the command line (e.g. as a cron job)
+ *   php scripts/backup.php            -> database backup
+ *   php scripts/backup.php komplett   -> program + database as ZIP
+ *   php scripts/backup.php db /mnt/nas/sicherung   -> also copy it there
  */
 if (PHP_SAPI !== 'cli') exit("Nur über die Kommandozeile.\n");
 require __DIR__ . '/../src/bootstrap.php';

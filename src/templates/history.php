@@ -1,9 +1,4 @@
-<?php
-/* Die letzten Änderungen über alle Anforderungen */
-require __DIR__ . '/../src/bootstrap.php';
-kopf('Verlauf', 'verlauf');
-$liste = letzte_aenderungen(200);
-?>
+<?php /* Latest changes. Variables come from public/history.php */ ?>
 <h1>Letzte Änderungen</h1>
 <?php if (!$liste): ?><p>Bisher wurde noch nichts geändert.</p><?php else: ?>
 <table class="liste verlauf">
@@ -13,7 +8,7 @@ $liste = letzte_aenderungen(200);
     <tr>
       <td class="klein"><?= h(datum($v['zeitpunkt'])) ?></td>
       <td class="klein"><?= h($v['benutzer']) ?></td>
-      <td class="id"><a href="bearbeiten.php?id=<?= (int)$v['anforderung_id'] ?>"><?= h($v['kennung']) ?></a></td>
+      <td class="id"><a href="edit.php?id=<?= (int)$v['anforderung_id'] ?>"><?= h($v['kennung']) ?></a></td>
       <td><?= h(FELD_NAMEN[$v['feld']] ?? $v['feld']) ?></td>
       <td class="alt"><?= nl2br(h(mb_strimwidth((string)$v['alt'], 0, 160, ' …'))) ?></td>
       <td><?= nl2br(h(mb_strimwidth((string)$v['neu'], 0, 160, ' …'))) ?></td>
@@ -21,5 +16,4 @@ $liste = letzte_aenderungen(200);
   <?php endforeach; ?>
   </tbody>
 </table>
-<?php endif;
-fuss();
+<?php endif; ?>

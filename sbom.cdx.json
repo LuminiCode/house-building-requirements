@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:0b817210-a36d-4864-a8d1-97a4559ca3c5",
+  "serialNumber": "urn:uuid:ad9cd8b8-6cec-42f3-a5f8-afc7623671a1",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-31T14:17:00Z",
+    "timestamp": "2027-01-01T10:00:00Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -13,9 +13,9 @@
     ],
     "component": {
       "type": "application",
-      "bom-ref": "anforderungsliste-hausbau@1.2.0",
+      "bom-ref": "anforderungsliste-hausbau@1.3.0",
       "name": "anforderungsliste-hausbau",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "licenses": [
         {
           "license": {
@@ -27,12 +27,6 @@
         {
           "type": "vcs",
           "url": "https://github.com/LuminiCode/house-building-requirements"
-        }
-      ],
-      "properties": [
-        {
-          "name": "git:commit",
-          "value": "bd232b2511ec71ffc56a84c5c2bcb6000295eaa3"
         }
       ],
       "components": [
@@ -82,7 +76,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "0c308392895e1325696db1a2cf98bb48d21b3fca49b851f2b05e1d85e8c52978"
+              "content": "d8bdb36691774a22291c6579e10ed275e1bf075f2e4c1fe4ad0229295048211d"
             }
           ]
         },
@@ -92,7 +86,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "964b99eeb4ef27b77eba91df0742dcd438c87d55310ebf61d4c2567a8b2917c3"
+              "content": "dd7b3f1523f996b795361d8ba13ffced5e6f93f4c210b725a712a0fce68172c8"
             }
           ]
         },
@@ -122,7 +116,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "90575053fc89eb5d1c895bae99f9d68c11a310ec12c8df2e87b7209525c2524a"
+              "content": "fd7281ef276d1a3530651271e3707767932016a48719e9959c635262df55eff4"
             }
           ]
         },
@@ -148,11 +142,11 @@
         },
         {
           "type": "file",
-          "name": "config.beispiel.php",
+          "name": "config.example.php",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "e00c86904441342f58647454030278b91032cf235c65c64dcd5a7f3d4eb5e506"
+              "content": "fe22924b5f7ef6b1b6c1f8146032d64de13f0aeb1a068b1341cf87131ab6fb29"
             }
           ]
         },
@@ -168,21 +162,21 @@
         },
         {
           "type": "file",
-          "name": "data/seed_basis.sql",
+          "name": "data/seed_base.sql",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "1efa964b26e759ff619e64118312054751dc4b1e459a2448e15b18a87cac24a0"
+              "content": "7cce59947f71a2eea162fe6b7994e461a721be9250c520bd0d315b101bc859d3"
             }
           ]
         },
         {
           "type": "file",
-          "name": "data/seed_beispiele.sql",
+          "name": "data/seed_examples.sql",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "aae4b6492587733c63212b780f34fd3943135a79067ece72121ae590813d11b6"
+              "content": "7359bf6de994fe05a1b321e0b7d38e01034f1a53eedf5c95c54c1cdcdacc1a5e"
             }
           ]
         },
@@ -198,17 +192,7 @@
         },
         {
           "type": "file",
-          "name": "docs/einstellungen.png",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "103c3db0d8852d358a3d0f11af4968bac6df32de174faa4132d4e8aff5472fd0"
-            }
-          ]
-        },
-        {
-          "type": "file",
-          "name": "docs/uebersicht.png",
+          "name": "docs/overview.png",
           "hashes": [
             {
               "alg": "SHA-256",
@@ -218,21 +202,21 @@
         },
         {
           "type": "file",
-          "name": "install.sh",
+          "name": "docs/settings.png",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "9f338c7da711433e9afa658f6d1c268a5cf6a7eee8e38f4c3e36febb9e595ccc"
+              "content": "103c3db0d8852d358a3d0f11af4968bac6df32de174faa4132d4e8aff5472fd0"
             }
           ]
         },
         {
           "type": "file",
-          "name": "public/aehnlich.php",
+          "name": "install.sh",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "ee9b622895e7adbad559e847fba20b355d7fd68fd77b3e0d0a9cfe7cd5f674f0"
+              "content": "10f23c1ddd3ee27c25e71fe28d8b7147cc227d6348ed5e4aefbd11ff97b7dd79"
             }
           ]
         },
@@ -242,7 +226,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "61577eb9e30439a1b3285b6bb0edaaec4b177fe822b2ab3b77ea20b6c63a1206"
+              "content": "9df74b848f1422679a406a4abeceb24fc92fc19bfc4cf3229c53ba45fed08074"
             }
           ]
         },
@@ -252,27 +236,17 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "33ebe4af5c38e663e5a9459632a08a9954a54921cf45d86a3189bd641f7a1af5"
+              "content": "a286f0b630c2f537755c7bad102f1bb25b1e699f48dcd3dc75f65afb7e41dce1"
             }
           ]
         },
         {
           "type": "file",
-          "name": "public/bearbeiten.php",
+          "name": "public/backup.php",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "a32aa1f9b573c730aa07e049dad370aef1289d932322d7da27548de920c57c24"
-            }
-          ]
-        },
-        {
-          "type": "file",
-          "name": "public/bearbeiter.php",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "fbe3d2b5a604238ac3eb4904a9176815169a9afaef63067db7c9682b4c129967"
+              "content": "04535308e7e0a6031445dbafa7951f8d96cb0575ea67097ce66f3277fd0b05e6"
             }
           ]
         },
@@ -282,17 +256,17 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "4de4fa35e786e6596ac229dc6b04df9469aa4418963dde85723d9d907bf6068c"
+              "content": "c2a2154ecad6a562d36b37a32dda4d4b48e55de4c0c7645ac496c22fda2e7355"
             }
           ]
         },
         {
           "type": "file",
-          "name": "public/einstellungen.php",
+          "name": "public/edit.php",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "1c7bf62a051437e056c3674b1ba1a0f9c1b378879f1c5c2c5925092f82e9e134"
+              "content": "f1cca686df3054a0116ec79d0e6b5b71e36d56e7f66ee3ecbdbba555b07668e5"
             }
           ]
         },
@@ -302,7 +276,17 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "74ffcb952ca8e2645eefa915cb98e73e456bd6c7ee177168ab94f1b28a6a9a2f"
+              "content": "569912ef194f425ddc27f6f94784e4c37bb778590819487108aa64d5b4c14c20"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/history.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c0a48ba8ee5bd523650afa13f270110de1cad6a8bc32b67add77cb694a50f67c"
             }
           ]
         },
@@ -312,7 +296,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "8e6b4b5dcc9e70b94fd257b8b3236aa233917ea12fd74b55dd1eb7835d417d86"
+              "content": "80c0023925925997fd247d43024fd044117b08692e15ae111100f178c7ac1aea"
             }
           ]
         },
@@ -322,7 +306,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "ec18b97e8473789ed6eec77a12ed481fb093cdd1165ff156a2275f110c62a784"
+              "content": "33cf3643f682b29265b595026485171ed099e94e784b1ed4ff5984dbacf30bcb"
             }
           ]
         },
@@ -332,37 +316,47 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "18a104dbd35ddb38b2ebe7f338fa790d6daa56ffc445fa465eecf43e26dfe113"
+              "content": "b3c8bf9675e19d6554b99889229bb6c89c161a6b78b7deb0df242dfb87b6f71c"
             }
           ]
         },
         {
           "type": "file",
-          "name": "public/sicherung.php",
+          "name": "public/master_data.php",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "b1b511379cda61c94c0c0bce8bea58c917b2ec2e36193944672974373d863c3f"
+              "content": "68ab7cb53f73406e34b6268bee5c96b07521ae16d1cab70c0e940df5dab0d373"
             }
           ]
         },
         {
           "type": "file",
-          "name": "public/stammdaten.php",
+          "name": "public/set_editor.php",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "d4bba0af53d10f00da623a5e92b43752a66974aff7b942ed91d32c0a58aa6e10"
+              "content": "98d6412b5fa453052088db6221d65272393b1cfe1984edb4c6b4528ad3385871"
             }
           ]
         },
         {
           "type": "file",
-          "name": "public/verlauf.php",
+          "name": "public/settings.php",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "53864524db6e2658353b02a097fc9d56018f4a1c2d76e499e72632348acc02a9"
+              "content": "967679c1c7cbe44f3a4fb804894ab2ee769eb283bfe92ca2582b504aaefaa358"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "public/similar.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "cb3f57c91610e0a1974d80f707be0c46b53146430af56a2c8b990a468cf6c15e"
             }
           ]
         },
@@ -382,7 +376,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "49d7fe23bac6e5efeb5d625821acb601e5935a1e90294bc7d9395486eb2c0710"
+              "content": "5138989fc8b17ba7aa198eab7003912c150a50279c15850202f3766e255c88f8"
             }
           ]
         },
@@ -392,17 +386,17 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "47d000f765230a46bef8f36143d9fcde77ce7ac12148eff057ebb3bbf612c37f"
+              "content": "0d6d31285b6c0e47fb8a7d429f1a158879ed550cd6da3ae13ad0d3939a00cfc5"
             }
           ]
         },
         {
           "type": "file",
-          "name": "scripts/passwort.php",
+          "name": "scripts/password.php",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "63b4959728beb00004f063cd1a7bab6c891901ce0204a58c15d4988194ede5c5"
+              "content": "c50b6fbf7184631585ed1b55523924a4f2702a2305ac8fb52553420a13875612"
             }
           ]
         },
@@ -418,21 +412,11 @@
         },
         {
           "type": "file",
-          "name": "src/aehnlichkeit.php",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "d691d60abeed6956bae02e59afc2402b81fb670b47a5c261669e9eb8706b8308"
-            }
-          ]
-        },
-        {
-          "type": "file",
           "name": "src/backup.php",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "56b418123e69b81b95b52d6dfd75dcc790315a3756657c5ee891cd03e5627243"
+              "content": "56328120d07a0f00005337ec7186a699252cd5c767b559f224ebcbc3fa8f6d5d"
             }
           ]
         },
@@ -442,7 +426,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "f93e7cea1d1f807b989f68eae5d0002f426a9bc6b178e07b9ae99661e15baa9e"
+              "content": "7589bac2c4aba5f6bd29291d2137ea00d6841f1e4138fc5343d0b5623220526a"
             }
           ]
         },
@@ -452,7 +436,37 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "3e21078fb408fa2cb98f18defdb0c19787ea2e9c3763c60505fe9f8a3d217e15"
+              "content": "07466b691266edc8c51dbaba1d9cef00ff1eb4c932e76f9af19032b63dda5102"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/examples.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "935beb51b45e4b0c93e8ba650a464fc4b97fc2ce3b1e750c3af71720906b236a"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/helpers.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "95c6f97ba6cc83c2627f23fa795a0955be649b6893b078829b53db5a2f947ecd"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/history.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "611b8e1b1a58c72196e7895781029f1b1330cb2cfdb116c2accfe5878f4e4587"
             }
           ]
         },
@@ -462,17 +476,157 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "36e69c817db371455f9a7b88dfa3bc3f67df554defab879a8d45137e1dddbd05"
+              "content": "d8da0a31f369a532e890e6426815cb264f12cd1d9528c5ff6ad5af3b3aca2b84"
             }
           ]
         },
         {
           "type": "file",
-          "name": "src/repo.php",
+          "name": "src/list_navigation.php",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "16ba3f79ccb60ed16c7b0b18a0785ac4f135471f9fdc4b2a2f76740e700cbf46"
+              "content": "018e81ec97641011b68225174ef9d4226935529ea577494d23012634221505c3"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/master_data.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8220130ea4f97010bfaa05ed751d4562ce3167104004dbed980a8fa7098db853"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/requirements_read.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e3d73e4460f77ec0536d91dfa5c01327d2427e6a02e9ed863a2ca2d7398fa142"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/requirements_save.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "dc521ea27d9aa36b0869f1c6f5747d02f1a07e6fd18781be6cd6ccdca64ff72a"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/review.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c2b55489365463d0dcd973545a1c5952aa1b5db3b827e7a98f978cff00eb562a"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/security.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1a583635bf8a0cb48431124909e730bed57013a5fcbb643131b6aaf39682bede"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/settings.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1acd6b5df4728cb43bb16a515d4d2bc74987805fa6456f581d0335bb979eb328"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/similarity.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6afb3da3a1473c2168cf5678209c89b2a71b1539a1eaa33b9911be61ae5e7a01"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/templates/backup.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "f11fe9d5a5abf0c37de4a3cec1343fbc6cfc3629b9816df5c343418113e5e5d3"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/templates/edit.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d51b0f51c31be6dbba52d6c74ddad5353037aebe832034862f597a869fb291e1"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/templates/history.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "273c42b6ad93ff3a5dae7192207a639e2aebcfd2c3f055dc8fc23b5198cc32fa"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/templates/index.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b022fb31d34bd452a30c22f51af9d124321d6d04d42ae1220af59a4ae1d7a0f7"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/templates/login.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1e4dc1a9f20e16b0934b97ab0db56e44a3072b2a14d20b32a97dc476ecd30550"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/templates/master_data.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4b6aa90421864721a37aae4ace0a093bd55b49a25c245a73996fe4e64a47b56c"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "src/templates/settings.php",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "49b72614da7249775501b8aa45feaffd538cd9b7ec1e8885a350ed58ffdc779b"
             }
           ]
         },
@@ -482,7 +636,7 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "0da782f81746feeaaaf793beb3f66eac6756683ae48f129ace6f63ff6a73a1ac"
+              "content": "bd9885e7bec427c90bbed8475ec4168c0ea3fbe644b09bbcb81481db00b8c39b"
             }
           ]
         }
@@ -839,7 +993,7 @@
   ],
   "dependencies": [
     {
-      "ref": "anforderungsliste-hausbau@1.2.0",
+      "ref": "anforderungsliste-hausbau@1.3.0",
       "dependsOn": [
         "pkg:deb/debian/apache2@2.4.71-1~deb13u1?distro=trixie",
         "pkg:deb/debian/libapache2-mod-php8.4@8.4.27-1~deb13u1?distro=trixie",

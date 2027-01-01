@@ -1,11 +1,17 @@
 <?php
 /*
- * Datenbankverbindung (SQLite über PDO) und Tabellenstruktur.
- * Beim ersten Aufruf wird die Datenbank angelegt und mit den
- * Grunddaten und (auf Wunsch) mit Beispiel-Anforderungen befüllt.
+ * Database connection (SQLite via PDO) and table structure.
+ * On the first request the database is created and filled with the
+ * basic data and (optionally) with example requirements.
+ *
+ * Table and column names are German like the user interface:
+ *   anforderung = requirement     abschnitt = section
+ *   prioritaet  = priority        adressat  = recipient / trade
+ *   verlauf     = change history  einstellung = setting
  */
 declare(strict_types=1);
 
+/* The open connection. Use it everywhere: db()->query(...), db()->prepare(...) */
 function db(): PDO
 {
     if (isset($GLOBALS['__pdo'])) {
@@ -21,21 +27,26 @@ function db(): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
     $pdo->exec('PRAGMA foreign_keys = ON');
-    $pdo->exec('PRAGMA journal_mode = WAL');   // gleichzeitiges Lesen/Schreiben
+    $pdo->exec('PRAGMA journal_mode = WAL');   // read and write at the same time
     $pdo->exec('PRAGMA busy_timeout = 5000');
 
     schema_aktualisieren($pdo);
     if ($neu) {
-        $pdo->exec(file_get_contents(APP_ROOT . '/data/seed_basis.sql'));
-        if (cfg('beispieldaten', true)) {
-            $pdo->exec(file_get_contents(APP_ROOT . '/data/seed_beispiele.sql'));
+        if (is_file(APP_ROOT . '/data/seed.sql')) {
+            // Optional file with your own start data, replaces the included data
+            $pdo->exec(file_get_contents(APP_ROOT . '/data/seed.sql'));
+        } else {
+            $pdo->exec(file_get_contents(APP_ROOT . '/data/seed_base.sql'));
+            if (cfg('beispieldaten', true)) {
+                $pdo->exec(file_get_contents(APP_ROOT . '/data/seed_examples.sql'));
+            }
         }
     }
     $GLOBALS['__pdo'] = $pdo;
     return $pdo;
 }
 
-/* Verbindung schließen (z. B. vor dem Wiederherstellen einer Sicherung) */
+/* Close the connection (e.g. before restoring a backup) */
 function db_schliessen(): void
 {
     if (isset($GLOBALS['__pdo'])) {
@@ -46,8 +57,9 @@ function db_schliessen(): void
 }
 
 /*
- * Versionierte Schema-Änderungen. Neue Änderungen einfach als
- * weiteren Eintrag unten anhängen - bestehende nie verändern.
+ * Numbered changes of the table structure. Each one runs exactly once per
+ * database. To change the structure, append an entry with the next number.
+ * Never edit existing entries.
  */
 function schema_aktualisieren(PDO $pdo): void
 {
@@ -106,13 +118,13 @@ function schema_aktualisieren(PDO $pdo): void
             CREATE INDEX idx_anf_abschnitt ON anforderung(abschnitt_id);
             CREATE INDEX idx_verlauf_anf   ON verlauf(anforderung_id);
         ",
-        // Version 1.1: regelmäßige Prüfung von Anforderungen
+        // Version 1.1: regular review of requirements
         2 => "
             ALTER TABLE anforderung ADD COLUMN geprueft_am TEXT;
             ALTER TABLE anforderung ADD COLUMN geprueft_von TEXT;
             CREATE INDEX idx_anf_geprueft ON anforderung(geprueft_am);
         ",
-        // Zeilenumbrüche vereinheitlichen (Version 1.0 hat teils CRLF gespeichert)
+        // Unify line breaks (version 1.0 sometimes stored CRLF)
         3 => "
             UPDATE anforderung SET
                 text                = replace(text, char(13) || char(10), char(10)),
@@ -122,7 +134,7 @@ function schema_aktualisieren(PDO $pdo): void
                 OR anmerkung_bauherr LIKE '%' || char(13) || '%'
                 OR anmerkung_architekt LIKE '%' || char(13) || '%';
         ",
-        // Einstellungen, die in der Oberfläche geändert werden (z. B. Prüfintervall)
+        // Settings changed in the browser (e.g. review interval)
         4 => "
             CREATE TABLE einstellung (
                 schluessel TEXT PRIMARY KEY,

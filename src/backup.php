@@ -1,15 +1,19 @@
 <?php
 /*
- * Sicherung und Wiederherstellung
- * --------------------------------
- *  - Datenbank-Sicherung: eine einzelne .sqlite-Datei (konsistente Kopie
- *    über "VACUUM INTO", auch während die Anwendung benutzt wird).
- *  - Komplettsicherung: ZIP mit Programmcode + Datenbank-Kopie.
- *  - Wiederherstellung der Datenbank aus .sqlite oder Komplett-ZIP.
- *    Vorher wird automatisch eine Sicherung des aktuellen Stands angelegt.
+ * Backup and restore
+ * ------------------
+ *  - Database backup: a single .sqlite file (consistent copy via
+ *    "VACUUM INTO", works while the application is in use).
+ *  - Full backup: ZIP with program code and a copy of the database.
+ *  - Restore the database from .sqlite or from a full ZIP. The current
+ *    state is saved automatically first.
+ *
+ * File names start with the type of backup:
+ *   db_ (manual), auto_ (daily), komplett_ (full), vor-wiederherstellung_ (before restore)
  */
 declare(strict_types=1);
 
+/* Backup folder, created if missing */
 function backup_ordner(): string
 {
     $o = cfg('backup_ordner');
@@ -17,12 +21,13 @@ function backup_ordner(): string
     return $o;
 }
 
+/* Time stamp for backup file names */
 function zeitstempel(): string
 {
     return date('Y-m-d_His');
 }
 
-/* Dateiname, der garantiert noch nicht existiert (auch bei mehreren Sicherungen pro Sekunde) */
+/* File name that does not exist yet (even with several backups per second) */
 function eindeutiger_name(string $art, string $endung): string
 {
     $basis = backup_ordner() . "/{$art}_" . zeitstempel();
@@ -33,7 +38,7 @@ function eindeutiger_name(string $art, string $endung): string
     return $datei;
 }
 
-/* Konsistente Kopie der Datenbank erzeugen */
+/* Create a consistent copy of the database */
 function db_kopie_erstellen(string $ziel): void
 {
     if (file_exists($ziel)) unlink($ziel);
@@ -41,7 +46,7 @@ function db_kopie_erstellen(string $ziel): void
     $st->execute([$ziel]);
 }
 
-/* $art: 'db' (manuell), 'auto' (täglich/automatisch), 'vor-wiederherstellung' */
+/* Back up the database. $art: 'db', 'auto' or 'vor-wiederherstellung' */
 function backup_db(string $art = 'db'): string
 {
     $datei = eindeutiger_name($art, 'sqlite');
@@ -50,6 +55,7 @@ function backup_db(string $art = 'db'): string
     return $datei;
 }
 
+/* Back up program and database as ZIP */
 function backup_komplett(): string
 {
     if (!class_exists('ZipArchive')) {
@@ -71,7 +77,7 @@ function backup_komplett(): string
     foreach ($it as $f) {
         $pfad = $f->getRealPath();
         if ($backupRoot && str_starts_with($pfad, $backupRoot . DIRECTORY_SEPARATOR)) continue;
-        if ($dbReal && str_starts_with($pfad, $dbReal)) continue;          // Live-DB inkl. -wal/-shm
+        if ($dbReal && str_starts_with($pfad, $dbReal)) continue;          // live database incl. -wal/-shm
         $rel = substr($pfad, strlen($root) + 1);
         $zip->addFile($pfad, $basis . str_replace(DIRECTORY_SEPARATOR, '/', $rel));
     }
@@ -83,7 +89,7 @@ function backup_komplett(): string
     return $ziel;
 }
 
-/* Einmal pro Tag vor der ersten Änderung automatisch sichern */
+/* Automatic backup once a day before the first change */
 function tagessicherung_wenn_noetig(): void
 {
     $heute = date('Y-m-d');
@@ -92,6 +98,7 @@ function tagessicherung_wenn_noetig(): void
     }
 }
 
+/* All backups, newest first */
 function backups_liste(): array
 {
     $liste = [];
@@ -107,7 +114,7 @@ function backups_liste(): array
     return $liste;
 }
 
-/* Nur Dateinamen aus dem Sicherungsordner zulassen (kein ../ usw.) */
+/* Path of a backup. Accepts only file names inside the backup folder (no ../ etc.) */
 function backup_pfad(string $name): ?string
 {
     if (!preg_match('/^[a-z\-]+_[0-9_\-]+\.(sqlite|zip)$/', $name)) return null;
@@ -115,6 +122,7 @@ function backup_pfad(string $name): ?string
     return is_file($p) ? $p : null;
 }
 
+/* Keep only the newest backups of each type (config.php: backups_behalten) */
 function alte_backups_aufraeumen(): void
 {
     $max = (int)cfg('backups_behalten', 30);
@@ -127,7 +135,7 @@ function alte_backups_aufraeumen(): void
     }
 }
 
-/* Prüft, ob eine Datei eine gültige Datenbank dieser Anwendung ist */
+/* Throws an error if the file is not a valid database of this application */
 function db_datei_pruefen(string $datei): void
 {
     $kopf = file_get_contents($datei, false, null, 0, 16);
@@ -145,7 +153,7 @@ function db_datei_pruefen(string $datei): void
     $t = null;
 }
 
-/* Wiederherstellen aus .sqlite oder Komplett-.zip */
+/* Restore from .sqlite or full .zip. Returns the backup of the previous state. */
 function backup_wiederherstellen(string $quelle): string
 {
     $tmp = sys_get_temp_dir() . '/anf_restore_' . bin2hex(random_bytes(4)) . '.sqlite';
@@ -173,16 +181,9 @@ function backup_wiederherstellen(string $quelle): string
         if (!rename($tmp, $ziel)) {
             copy($tmp, $ziel);
         }
-        db(); // neu öffnen, ggf. Schema auf aktuellen Stand bringen
+        db(); // open again, updates the table structure if needed
         return $sicherung;
     } finally {
         @unlink($tmp);
     }
-}
-
-function groesse_lesbar(int $bytes): string
-{
-    if ($bytes < 1024) return $bytes . ' B';
-    if ($bytes < 1048576) return number_format($bytes / 1024, 1, ',', '.') . ' KB';
-    return number_format($bytes / 1048576, 1, ',', '.') . ' MB';
 }

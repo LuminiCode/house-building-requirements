@@ -1,104 +1,4 @@
-<?php
-/* Anforderung anlegen oder bearbeiten */
-require __DIR__ . '/../src/bootstrap.php';
-
-$id = isset($_GET['id']) ? (int)$_GET['id'] : null;
-$alt = $id ? anforderung_holen($id) : null;
-if ($id && !$alt) {
-    http_response_code(404);
-    kopf('Nicht gefunden');
-    echo '<p>Diese Anforderung existiert nicht.</p>';
-    fuss();
-    exit;
-}
-
-$fehler = [];
-$dubletten = [];
-
-// Standardwerte für neue Anforderungen
-$d = $alt ?: [
-    'abschnitt_id' => $_GET['abschnitt'] ?? '', 'text' => '', 'prioritaet' => '', 'status' => 'neu',
-    'keller' => 0, 'besprechen' => 1, 'geloescht' => 0, 'adressat_liste' => [],
-    'anmerkung_bauherr' => '', 'anmerkung_architekt' => '',
-];
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_pruefen();
-
-    if (isset($_POST['endgueltig_loeschen']) && $alt) {
-        if (anforderung_endgueltig_loeschen($id)) {
-            meldung("Anforderung {$alt['kennung']} wurde endgültig gelöscht.");
-            weiterleiten('index.php');
-        }
-        $fehler[] = 'Endgültig löschen ist nur möglich, wenn „Zum Löschen“ gespeichert ist.';
-    }
-
-    $weitere = array_map('trim', explode(',', (string)($_POST['adressat_weitere'] ?? '')));
-    $d = [
-        'abschnitt_id'        => (int)($_POST['abschnitt_id'] ?? 0),
-        'text'                => trim((string)($_POST['text'] ?? '')),
-        'prioritaet'          => (string)($_POST['prioritaet'] ?? ''),
-        'status'              => (string)($_POST['status'] ?? 'neu'),
-        'keller'              => !empty($_POST['keller']),
-        'besprechen'          => !empty($_POST['besprechen']),
-        'geloescht'           => !empty($_POST['geloescht']),
-        'adressaten'          => array_merge((array)($_POST['adressaten'] ?? []), $weitere),
-        'anmerkung_bauherr'   => (string)($_POST['anmerkung_bauherr'] ?? ''),
-        'anmerkung_architekt' => (string)($_POST['anmerkung_architekt'] ?? ''),
-        'kennung_neu'         => !empty($_POST['kennung_neu']),
-        'geprueft'            => isset($_POST['geprueft']) || isset($_POST['geprueft_weiter']),
-    ];
-    $d['adressat_liste'] = array_values(array_filter($d['adressaten']));
-
-    if (!$fehler) {
-        if (!$d['abschnitt_id'])      $fehler[] = 'Bitte einen Abschnitt auswählen.';
-        if ($d['prioritaet'] === '')  $fehler[] = 'Bitte eine Priorität auswählen.';
-        if ($d['text'] === '')        $fehler[] = 'Die Anforderung darf nicht leer sein.';
-    }
-
-    if (!$fehler && empty($_POST['dublette_ok'])) {
-        $dubletten = finde_aehnliche($d['text'], $id, (float)cfg('dubletten_schwelle', 0.5), 3);
-    }
-
-    if (!$fehler && !$dubletten) {
-        $neueId = anforderung_speichern($d, $id);
-        $a = anforderung_holen($neueId);
-        $was = $d['geprueft'] ? 'gespeichert und als geprüft markiert' : ($id ? 'aktualisiert' : 'gespeichert');
-        meldung(($id ? 'Anforderung ' : 'Neue Anforderung ') . "{$a['kennung']} wurde $was.");
-        if (isset($_POST['und_neu'])) {
-            weiterleiten('bearbeiten.php?abschnitt=' . $d['abschnitt_id']);
-        }
-        if (isset($_POST['weiter']) || isset($_POST['geprueft_weiter'])) {
-            $nb = liste_nachbarn($neueId);
-            if ($nb['nach']) weiterleiten('bearbeiten.php?id=' . $nb['nach']);
-            meldung('Ende der gefilterten Liste erreicht.');
-            weiterleiten(liste_url($neueId));
-        }
-        if (isset($_POST['zurueck_liste'])) {
-            weiterleiten(liste_url($neueId));
-        }
-        weiterleiten('bearbeiten.php?id=' . $neueId);
-    }
-}
-
-$abschnitte = abschnitte();
-$prios = prioritaeten();
-$stati = array_column(status_liste(), 'name', 'name');
-$alleAdressaten = array_column(adressaten(), 'name');
-
-// Vorschlag Adressat je Abschnitt (häufigster bisheriger Adressat)
-$vorschlaege = [];
-foreach (db()->query('SELECT a.abschnitt_id, d.name, COUNT(*) n FROM anforderung a
-                      JOIN anforderung_adressat x ON x.anforderung_id = a.id
-                      JOIN adressat d ON d.id = x.adressat_id
-                      GROUP BY a.abschnitt_id, d.name ORDER BY n DESC') as $r) {
-    $vorschlaege[$r['abschnitt_id']] ??= $r['name'];
-}
-
-$titel = $alt ? 'Bearbeiten: ' . $alt['kennung'] : 'Neue Anforderung';
-$nb = $alt ? liste_nachbarn($id) : null;
-kopf($titel, $alt ? '' : 'neu');
-?>
+<?php /* Form for one requirement. Variables come from public/edit.php */ ?>
 <div class="kopfzeile">
   <h1><?= h($titel) ?></h1>
   <?php if ($alt): ?>
@@ -115,10 +15,10 @@ kopf($titel, $alt ? '' : 'neu');
   <a class="knopf leise" href="<?= h(liste_url($id)) ?>" data-nav>◀◀ Zur Liste</a>
   <?php if ($nb && $nb['pos']): ?>
     <a class="knopf zweit <?= $nb['vor'] ? '' : 'aus' ?>" id="nav-vor" data-nav
-       href="<?= $nb['vor'] ? 'bearbeiten.php?id=' . $nb['vor'] : '#' ?>" title="Vorherige (Pfeil links)">◀ Vorherige</a>
+       href="<?= $nb['vor'] ? 'edit.php?id=' . $nb['vor'] : '#' ?>" title="Vorherige (Pfeil links)">◀ Vorherige</a>
     <span class="position"><?= $nb['pos'] ?> von <?= $nb['anzahl'] ?></span>
     <a class="knopf zweit <?= $nb['nach'] ? '' : 'aus' ?>" id="nav-nach" data-nav
-       href="<?= $nb['nach'] ? 'bearbeiten.php?id=' . $nb['nach'] : '#' ?>" title="Nächste (Pfeil rechts)">Nächste ▶</a>
+       href="<?= $nb['nach'] ? 'edit.php?id=' . $nb['nach'] : '#' ?>" title="Nächste (Pfeil rechts)">Nächste ▶</a>
     <span class="klein">aus der gefilterten Übersicht · Pfeiltasten ← → zum Blättern (außerhalb von Eingabefeldern)</span>
   <?php elseif ($alt): ?>
     <span class="klein">Diese Anforderung ist nicht in der aktuell gefilterten Liste.</span>
@@ -135,7 +35,7 @@ kopf($titel, $alt ? '' : 'neu');
       <b>Mögliche Dublette gefunden:</b>
       <ul>
         <?php foreach ($dubletten as $t): ?>
-          <li><a href="bearbeiten.php?id=<?= (int)$t['id'] ?>" target="_blank"><?= h($t['kennung']) ?></a>
+          <li><a href="edit.php?id=<?= (int)$t['id'] ?>" target="_blank"><?= h($t['kennung']) ?></a>
             (<?= round($t['wert'] * 100) ?> %): <?= h($t['text']) ?></li>
         <?php endforeach; ?>
       </ul>
@@ -170,8 +70,7 @@ kopf($titel, $alt ? '' : 'neu');
   </div>
 
   <?php if ($alt): ?>
-    <?php $passt = kennung_passt($alt['kennung'], (int)$alt['abschnitt_id']); ?>
-    <label class="haken" id="kennung_neu_box" data-passt="<?= $passt ? '1' : '0' ?>" <?= $passt ? 'hidden' : '' ?>>
+    <label class="haken" id="kennung_neu_box" data-passt="<?= $kennungPasst ? '1' : '0' ?>" <?= $kennungPasst ? 'hidden' : '' ?>>
       <input type="checkbox" name="kennung_neu" value="1"> Neue ID mit dem Kürzel des Abschnitts vergeben
       (sonst bleibt <?= h($alt['kennung']) ?> erhalten)
     </label>
@@ -230,7 +129,6 @@ kopf($titel, $alt ? '' : 'neu');
 
 <?php if ($alt): ?>
   <h2>Änderungsverlauf</h2>
-  <?php $verlauf = verlauf_holen($id); ?>
   <?php if (!$verlauf): ?><p class="klein">Noch keine Änderungen.</p><?php else: ?>
   <table class="liste verlauf">
     <thead><tr><th>Zeitpunkt</th><th>Wer</th><th>Feld</th><th>Vorher</th><th>Nachher</th></tr></thead>
@@ -248,4 +146,3 @@ kopf($titel, $alt ? '' : 'neu');
   </table>
   <?php endif; ?>
 <?php endif; ?>
-<?php fuss();

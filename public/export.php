@@ -1,22 +1,37 @@
 <?php
-/* CSV-Export der aktuell gefilterten Liste (öffnet sich direkt in Excel) */
+/* CSV export of the filtered list (opens directly in Excel) */
 require __DIR__ . '/../src/bootstrap.php';
-$f = $_GET;
-$f['keller'] = !empty($_GET['keller']);
-$f['besprechen'] = !empty($_GET['besprechen']);
-$zeilen = anforderungen_suchen($f);
+
+/* Columns: heading => value of a requirement. Add new columns here. */
+$spalten = [
+    'ID'                     => fn($z) => $z['kennung'],
+    'Abschnitt'              => fn($z) => $z['abschnitt'],
+    'Anforderung'            => fn($z) => $z['text'],
+    'Priorität'              => fn($z) => $z['prioritaet'],
+    'Erfüllt'                => fn($z) => $z['status'],
+    'Anforderung für Keller' => fn($z) => $z['keller'] ? 'x' : '',
+    'Zum Löschen'            => fn($z) => $z['geloescht'] ? 'x' : '',
+    'Adressat'               => fn($z) => $z['adressaten'],
+    'Anmerkung Bauherren'    => fn($z) => $z['anmerkung_bauherr'],
+    'Anmerkungen Architekt'  => fn($z) => $z['anmerkung_architekt'],
+    'Zu besprechen'          => fn($z) => $z['besprechen'] ? 'X' : '',
+    'Angelegt am'            => fn($z) => $z['erstellt_am'],
+    'Geändert am'            => fn($z) => $z['geaendert_am'],
+    'Geändert von'           => fn($z) => $z['geaendert_von'],
+    'Geprüft am'             => fn($z) => $z['geprueft_am'],
+    'Geprüft von'            => fn($z) => $z['geprueft_von'],
+    'Prüfung fällig'         => fn($z) => $z['faellig'] ? 'X' : '',
+];
+
+// Excel would run text starting with = + - @ as a formula. A leading ' prevents that.
+$sicher = fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : $v;
 
 header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename="Anforderungsliste_' . date('Y-m-d') . '.csv"');
-$out = fopen('php://output', 'w');
-fwrite($out, "\xEF\xBB\xBF"); // BOM, damit Excel die Umlaute richtig erkennt
-fputcsv($out, ['ID', 'Abschnitt', 'Anforderung', 'Priorität', 'Erfüllt', 'Anforderung für Keller', 'Zum Löschen',
-    'Adressat', 'Anmerkung Bauherren', 'Anmerkungen Architekt', 'Zu besprechen',
-    'Angelegt am', 'Geändert am', 'Geändert von', 'Geprüft am', 'Geprüft von', 'Prüfung fällig'], ';', '"', '');
-// Texte, die mit = + - @ beginnen, würde Excel als Formel ausführen - ein ' davor verhindert das
-$sicher = fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : $v;
-foreach ($zeilen as $z) {
-    fputcsv($out, array_map($sicher, [$z['kennung'], $z['abschnitt'], $z['text'], $z['prioritaet'], $z['status'],
-        $z['keller'] ? 'x' : '', $z['geloescht'] ? 'x' : '', $z['adressaten'], $z['anmerkung_bauherr'],
-        $z['anmerkung_architekt'], $z['besprechen'] ? 'X' : '', $z['erstellt_am'], $z['geaendert_am'], $z['geaendert_von'], $z['geprueft_am'], $z['geprueft_von'], $z['faellig'] ? 'X' : '']), ';', '"', '');
+$ausgabe = fopen('php://output', 'w');
+fwrite($ausgabe, "\xEF\xBB\xBF"); // BOM, so Excel shows umlauts correctly
+fputcsv($ausgabe, array_keys($spalten), ';', '"', '');
+foreach (anforderungen_suchen($_GET) as $z) {
+    $werte = array_map(fn($spalte) => $sicher($spalte($z)), array_values($spalten));
+    fputcsv($ausgabe, $werte, ';', '"', '');
 }

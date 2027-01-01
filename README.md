@@ -4,7 +4,9 @@ Eine einfache Webanwendung, mit der du alle Wünsche und Anforderungen an dein H
 
 **English summary:** Self-hosted requirements list for anyone building a house, alone or as a couple. PHP 8 and SQLite, no framework, no build step, runs on a Raspberry Pi with Apache. The user interface is in German.
 
-![Übersicht mit Kennzahlen und Filtern](docs/uebersicht.png)
+**Video:** [Anforderungsliste und Tool auf YouTube ansehen](https://youtu.be/-XaIXbmAkOU), mit Anleitung zur Installation
+
+![Übersicht mit Kennzahlen und Filtern](docs/overview.png)
 
 ## Für wen ist das?
 
@@ -36,7 +38,7 @@ Die Liste ersetzt weder Baubeschreibung noch Vertrag oder Rechtsberatung. Verbin
 
 | Detailansicht | Einstellungen |
 |---|---|
-| ![Detailansicht](docs/detail.png) | ![Einstellungen](docs/einstellungen.png) |
+| ![Detailansicht](docs/detail.png) | ![Einstellungen](docs/settings.png) |
 
 ## Installation
 
@@ -93,7 +95,7 @@ Auf einem neuen Pi: Anwendung installieren und unter „Sicherung“ die `.sqlit
 Alle Einstellungen stehen kommentiert in `/var/www/anforderungen/config.php`. Ohne Benutzer gibt es keine Anmeldung, jeder im Heimnetz kann die Liste ändern. Mit Passwort:
 
 ```sh
-php /var/www/anforderungen/scripts/passwort.php "GeheimesPasswort"
+php /var/www/anforderungen/scripts/password.php "GeheimesPasswort"
 sudo nano /var/www/anforderungen/config.php    # Hash unter 'benutzer' eintragen
 ```
 
@@ -101,22 +103,69 @@ Bitte **nicht per Portfreigabe ins Internet stellen**. Für unterwegs eignet sic
 
 ## Für eigene Anpassungen
 
+### Was ändere ich wo?
+
+| Ich möchte … | Datei |
+|---|---|
+| Titel, Namen, Passwörter, Schwellwerte ändern | `config.php` |
+| Texte oder Anordnung einer Seite ändern | `src/templates/` (gleicher Name wie die Seite) |
+| ändern, was beim Speichern oder Klicken passiert | `public/` (gleicher Name wie die Seite) |
+| Farben und Abstände ändern | `public/assets/style.css` |
+| Menü, Kopf- oder Fußzeile ändern | `src/layout.php` |
+| Füllwörter und Synonyme der Dublettenprüfung ergänzen | `src/similarity.php` |
+| einen Filter oder eine Sortierung ergänzen | `src/requirements_read.php`, dazu `public/index.php` und `src/templates/index.php` |
+| eine Spalte im CSV-Export ergänzen | `public/export.php` |
+| Auswahl für das Prüfintervall ändern | `src/review.php` |
+
+### Aufbau
+
+Jede Seite besteht aus zwei Dateien mit gleichem Namen: `public/edit.php` enthält den Ablauf, `src/templates/edit.php` das HTML.
+
+| Seite in der Anwendung | Dateiname |
+|---|---|
+| Liste | `index.php` |
+| Neue Anforderung, Bearbeiten | `edit.php` |
+| Verlauf | `history.php` |
+| Stammdaten | `master_data.php` |
+| Sicherung | `backup.php` |
+| Einstellungen | `settings.php` |
+
 ```
-config.beispiel.php   Vorlage für die eigene config.php
-install.sh            Installation und Update
-public/               Seiten, die der Browser aufruft
-src/db.php            Datenbankverbindung und Tabellen
-src/repo.php          Suchen, Speichern, Prüfen, Verlauf
-src/aehnlichkeit.php  Dublettenprüfung (Füllwörter, Synonyme)
-src/backup.php        Sicherung und Wiederherstellung
-data/                 Datenbank und Startdaten
-scripts/              Sicherung per Kommandozeile, Passwort-Hash
-tests/test.sh         Schnelltest
+config.example.php         Vorlage für die eigene config.php
+install.sh                 Installation und Update
+public/                    Seiten, die der Browser aufruft
+src/templates/             HTML der Seiten
+src/bootstrap.php          Startpunkt, lädt alle anderen Dateien
+src/helpers.php            kleine Hilfsfunktionen
+src/security.php           Anmeldung, Schutz der Formulare
+src/db.php                 Datenbankverbindung und Tabellen
+src/requirements_read.php  Suchen und Lesen
+src/requirements_save.php  Speichern, Löschen, neue IDs
+src/review.php             regelmäßige Prüfung
+src/history.php            Verlauf
+src/list_navigation.php    Blättern, zurück zur gefilterten Liste
+src/similarity.php         Dublettenprüfung
+src/master_data.php        Abschnitte, Prioritäten, Status, Adressaten
+src/settings.php           gespeicherte Einstellungen
+src/examples.php           Beispieldaten löschen
+src/backup.php             Sicherung und Wiederherstellung
+data/                      Datenbank und Startdaten
+scripts/                   Sicherung per Kommandozeile, Passwort-Hash
+tests/test.sh              Schnelltest
 ```
+
+Dateinamen und Kommentare sind englisch. Tabellen, Spalten und Funktionsnamen bleiben deutsch, passend zur Oberfläche und zu vorhandenen Datenbanken.
+
+### Neues Feld ergänzen
+
+1. `src/db.php`: Eintrag mit der nächsten Nummer anhängen (`5 => "ALTER TABLE anforderung ADD COLUMN …;"`). Er wird beim nächsten Aufruf einmal ausgeführt.
+2. `src/requirements_save.php`: Feld in `werte_aufbereiten()`, im `INSERT`, im `UPDATE` und in `VERGLEICHSFELDER` ergänzen.
+3. `src/history.php`: Anzeigenamen in `FELD_NAMEN` eintragen.
+4. `public/edit.php`: Feld in `formular_lesen()` und bei den Standardwerten ergänzen.
+5. `src/templates/edit.php`: Eingabefeld einbauen.
+6. `sh tests/test.sh` ausführen.
 
 Tabellen: `anforderung` (inkl. `geprueft_am`, `geprueft_von`), `abschnitt`, `prioritaet`, `status`, `adressat`, `anforderung_adressat`, `verlauf`, `einstellung`.
-
-Neue Spalte: in `src/db.php` einen Eintrag mit der nächsten Nummer (`5 => "ALTER TABLE …"`) anhängen, er wird beim nächsten Aufruf ausgeführt. Danach das Feld in `src/repo.php` und `public/bearbeiten.php` ergänzen.
 
 ## Mitmachen und Lizenz
 

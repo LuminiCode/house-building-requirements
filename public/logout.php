@@ -1,4 +1,5 @@
 <?php
+/* Log out */
 define('OHNE_LOGIN', true);
 require __DIR__ . '/../src/bootstrap.php';
 $_SESSION = [];

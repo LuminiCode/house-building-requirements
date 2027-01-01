@@ -1,8 +1,8 @@
 #!/bin/sh
-# Installation und Update auf Raspberry Pi OS, Debian oder Ubuntu
+# Installation and update on Raspberry Pi OS, Debian or Ubuntu
 #   sudo sh install.sh              -> http://<IP>/anforderungen/
-#   sudo PORT=8090 sh install.sh    -> eigener Port
-# Vorhandene Datenbank, Sicherungen und config.php bleiben bei Updates erhalten.
+#   sudo PORT=8090 sh install.sh    -> own port
+# Updates keep the existing database, backups and config.php.
 set -e
 ZIEL=/var/www/anforderungen
 QUELLE="$(cd "$(dirname "$0")" && pwd)"
@@ -10,7 +10,7 @@ QUELLE="$(cd "$(dirname "$0")" && pwd)"
 [ "$(id -u)" = "0" ] || { echo "Bitte mit sudo starten: sudo sh install.sh"; exit 1; }
 command -v apt-get >/dev/null || { echo "Dieses Skript unterstützt nur Debian, Raspberry Pi OS und Ubuntu."; exit 1; }
 
-# Läuft Apache schon, bleiben dessen Ports und Seiten unverändert
+# If Apache is already installed, its ports and sites stay unchanged
 APACHE_WAR_DA=nein
 command -v apache2ctl >/dev/null && APACHE_WAR_DA=ja
 
@@ -28,11 +28,21 @@ if [ "$QUELLE" != "$ZIEL" ]; then
   rsync -a --chmod=D755,F644 --exclude '.git' --exclude '.github' --exclude 'config.php' \
         --exclude 'data/*.sqlite*' --exclude 'backups/*.sqlite' --exclude 'backups/*.zip' "$QUELLE"/ "$ZIEL"/
 fi
-[ -f "$ZIEL/config.php" ] || cp "$ZIEL/config.beispiel.php" "$ZIEL/config.php"
+
+# Remove files that were renamed in version 1.3.0. Otherwise the old pages would
+# still be reachable. Database, backups and config.php are not touched.
+for ALT in public/aehnlich.php public/bearbeiten.php public/bearbeiter.php public/einstellungen.php \
+           public/sicherung.php public/stammdaten.php public/verlauf.php \
+           src/aehnlichkeit.php src/repo.php data/seed_basis.sql data/seed_beispiele.sql \
+           scripts/passwort.php config.beispiel.php docs/einstellungen.png docs/uebersicht.png; do
+  rm -f "$ZIEL/$ALT"
+done
+
+[ -f "$ZIEL/config.php" ] || cp "$ZIEL/config.example.php" "$ZIEL/config.php"
 mkdir -p "$ZIEL/data" "$ZIEL/backups"
 chown -R www-data:www-data "$ZIEL/data" "$ZIEL/backups"
 chmod 750 "$ZIEL/data" "$ZIEL/backups"
-# config.php kann Passwort-Hashes enthalten: nur root und der Webserver dürfen sie lesen
+# config.php may contain password hashes: only root and the web server may read it
 chown root:www-data "$ZIEL/config.php"
 chmod 640 "$ZIEL/config.php"
 chmod +x "$ZIEL/scripts/backup.sh"
@@ -40,7 +50,7 @@ chmod +x "$ZIEL/scripts/backup.sh"
 echo "==> Apache einrichten"
 cat > /etc/apache2/conf-available/anforderungen.conf <<CONF
 Alias /anforderungen $ZIEL/public
-# Daten, Code und Sicherungen niemals direkt ausliefern
+# Never serve data, code and backups directly
 <Directory $ZIEL>
     Require all denied
 </Directory>
@@ -49,7 +59,7 @@ Alias /anforderungen $ZIEL/public
     DirectoryIndex index.php
 </Directory>
 CONF
-# Größere Uploads für die Wiederherstellung von Sicherungen erlauben
+# Allow larger uploads for restoring backups
 for D in /etc/php/*/apache2/conf.d; do
   [ -d "$D" ] && printf 'upload_max_filesize = 50M\npost_max_size = 55M\n' > "$D/90-anforderungen.ini"
 done

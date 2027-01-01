@@ -1,26 +1,28 @@
 <?php
 /*
- * Dublettenprüfung
- * ----------------
- *  - Füllwörter und typische Verben ("vorsehen", "installieren" ...) werden
- *    ignoriert -> weniger Fehlalarme.
- *  - Einfache Wortstamm-Bildung und Synonyme ("PV" = "Photovoltaik")
- *    -> echte Dubletten werden eher erkannt.
- * Die Listen unten können frei erweitert werden.
+ * Duplicate check
+ * ---------------
+ *  - Filler words and typical verbs ("vorsehen", "installieren" ...) are
+ *    ignored -> fewer false alarms.
+ *  - Simple word stems and synonyms ("PV" = "Photovoltaik")
+ *    -> real duplicates are found more often.
+ * Feel free to extend the two lists below.
  */
 declare(strict_types=1);
 
+/* Words that are ignored */
 const STOPPWOERTER = [
     'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer', 'eines',
     'und', 'oder', 'für', 'mit', 'von', 'vom', 'im', 'in', 'am', 'an', 'auf', 'aus', 'zum', 'zur', 'zu',
     'bei', 'als', 'auch', 'nach', 'über', 'unter', 'vor', 'bzw', 'ggf', 'etc', 'sowie', 'z', 'b', 'ca',
     'ist', 'sind', 'soll', 'sollen', 'sollte', 'muss', 'werden', 'wird', 'kann', 'nicht', 'noch', 'eher',
     'um', 'ob', 'es', 'wie', 'so', 'je', 'pro', 'bis', 'oben', 'unten', 'möglichst', 'mehrere', 'evtl',
-    // typische Verben in Anforderungen, die nichts über den Inhalt aussagen
+    // typical verbs that say nothing about the content
     'vorsehen', 'vorgesehen', 'einplanen', 'planen', 'installieren', 'einbauen', 'ausstatten', 'ausführen',
     'berücksichtigen', 'gestalten', 'vorbereiten', 'verlegen', 'umsetzen', 'herstellen', 'machen',
 ];
 
+/* Word (or its stem) => common term */
 const SYNONYME = [
     'pv' => 'photovoltaik', 'solaranlag' => 'photovoltaik', 'solar' => 'photovoltaik',
     'wc' => 'toilett', 'klo' => 'toilett',
@@ -29,6 +31,7 @@ const SYNONYME = [
     'kfz' => 'auto', 'pkw' => 'auto',
 ];
 
+/* Cut off common German endings */
 function wortstamm(string $w): string
 {
     if (mb_strlen($w) > 5) {
@@ -41,6 +44,7 @@ function wortstamm(string $w): string
     return $w;
 }
 
+/* Set of relevant word stems in a text */
 function wortmenge(string $text): array
 {
     $text = mb_strtolower($text);
@@ -55,7 +59,7 @@ function wortmenge(string $text): array
     return $menge;
 }
 
-/* Jaccard-Koeffizient: Schnittmenge / Vereinigung der Wortstämme */
+/* Similarity 0..1 (Jaccard index): common word stems / all word stems */
 function text_aehnlichkeit(string $a, string $b): float
 {
     $A = wortmenge($a);
@@ -65,7 +69,7 @@ function text_aehnlichkeit(string $a, string $b): float
     return $schnitt / (count($A) + count($B) - $schnitt);
 }
 
-/* Liefert die ähnlichsten (nicht gelöschten) Anforderungen */
+/* The most similar requirements, without those marked for deletion */
 function finde_aehnliche(string $text, ?int $ausschluss_id = null, ?float $schwelle = null, int $max = 5): array
 {
     $schwelle ??= (float)cfg('vorschlag_schwelle', 0.3);

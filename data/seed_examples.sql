@@ -1,4 +1,4 @@
--- Frei erfundene Beispieldaten zum Ausprobieren (in den Einstellungen löschbar)
+-- Made-up example data to try things out (can be deleted in the settings)
 BEGIN;
 INSERT INTO anforderung(kennung,abschnitt_id,text,prioritaet,status,besprechen,anmerkung_bauherr,erstellt_von,geaendert_von) VALUES('AG-01',(SELECT id FROM abschnitt WHERE kuerzel='AG'),'Offener Wohn- und Essbereich, durch eine Schiebetür von der Küche abtrennbar','muss','ja',0,NULL,'Beispiel','Beispiel');
 INSERT INTO anforderung_adressat VALUES((SELECT id FROM anforderung WHERE kennung='AG-01'),(SELECT id FROM adressat WHERE name='Architekt'));
